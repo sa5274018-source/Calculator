@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم الإدارة المكتبية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages_style.css">
+</head>
+<body>
+
+<div class="container" style="border-top: 6px solid #008b56;">
+    <a href="index.html" class="back-link" style="color: #008b56;">⬅️ العودة للرئيسية</a>
+    <h2 style="color: #008b56;">💼 حساب معدل قسم الإدارة المكتبية</h2>
+
+    <div class="input-row">
+        <div class="input-group">
+            <label>المعدل التراكمي السابق (من 5):</label>
+            <input type="number" id="prev-gpa" step="0.01" min="0" max="5" placeholder="اتركه فارغاً">
+        </div>
+        <div class="input-group">
+            <label>الساعات المكتسبة السابقة:</label>
+            <input type="number" id="prev-hours" min="0" placeholder="اتركه فارغاً">
+        </div>
+    </div>
+
+    <h4 style="margin-bottom: 10px; color: #555;">المواد الحالية المعتمدة بالخطة:</h4>
+    <div id="courses-list"></div>
+
+    <button class="btn" style="background: #008b56;" onclick="calculateGPA('office')">احسب المعدل الإداري</button>
+
+    <div id="result-box" class="result-box">
+        <p>المعدل الفصلي: <strong id="sem-gpa">0.00</strong></p>
+        <h3 style="color: #155724;">المعدل التراكمي: <span id="cum-gpa">0.00</span></h3>
+        <p><strong>التقدير العام:</strong> <span id="grade-txt">-</span></p>
+        <p id="motivation-txt" class="motivation"></p>
+    </div>
+</div>
+
+<script src="calc.js"></script>
+<script>
+    // توليد مواد الإدارة المكتبية الخاصة بالصفحة
+    const officeCourses = [
+        {name: "إدارة المكاتب والاتصالات (4 ساعات)", hours: 4},
+        {name: "السلوك التنظيمي (3 ساعات)", hours: 3},
+        {name: "السكرتارية التنفيذية (4 ساعات)", hours: 4},
+        {name: "المراسلات التجارية (3 ساعات)", hours: 3}
+    ];
+    renderCourses(officeCourses);
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم التقنية الميكانيكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages_style.css">
+</head>
+<body>
+
+<div class="container" style="border-top: 6px solid #555555;">
+    <a href="index.html" class="back-link" style="color: #555555;">⬅️ العودة للرئيسية</a>
+    <h2 style="color: #555555;">🔧 حساب معدل التقنية الميكانيكية</h2>
+
+    <div class="input-row">
+        <div class="input-group">
+            <label>المعدل التراكمي السابق (من 5):</label>
+            <input type="number" id="prev-gpa" step="0.01" min="0" max="5" placeholder="اتركه فارغاً">
+        </div>
+        <div class="input-group">
+            <label>الساعات المكتسبة السابقة:</label>
+            <input type="number" id="prev-hours" min="0" placeholder="اتركه فارغاً">
+        </div>
+    </div>
+
+    <h4 style="margin-bottom: 10px; color: #555;">المواد الحالية المعتمدة بالخطة:</h4>
+    <div id="courses-list"></div>
+
+    <button class="btn" style="background: #555555;" onclick="calculateGPA('mech')">احسب المعدل والعزم الميكانيكي</button>
+
+    <div id="result-box" class="result-box" style="background: #f1f1f1; border-color: #ccc;">
+        <p>المعدل الفصلي: <strong id="sem-gpa">0.00</strong></p>
+        <h3 style="color: #333;">المعدل التراكمي: <span id="cum-gpa">0.00</span></h3>
+        <p><strong>التقدير العام:</strong> <span id="grade-txt">-</span></p>
+        <p id="motivation-txt" class="motivation"></p>
+    </div>
+</div>
+
+<script src="calc.js"></script>
+<script>
+    // توليد مواد الميكانيكا الخاصة بالصفحة
+    const mechCourses = [
+        {name: "تقنية النمذجة والقطع (4 ساعات)", hours: 4},
+        {name: "الهيدروليك والنيوماتيك (3 ساعات)", hours: 3},
+        {name: "ميكانيكا محركات السيارات (4 ساعات)", hours: 4},
+        {name: "السلامة الصناعية (2 ساعة)", hours: 2}
+    ];
+    renderCourses(mechCourses);
+</script>
+</body>
+</html>
